@@ -1354,7 +1354,8 @@ async def test_dataset_clone_copies_human_verdict_and_score(tenant):
     )
     assert created.status_code == 201, created.text
     cloned = await tenant.client.post(
-        f"/v1/datasets/{dataset['id']}/clone", json={"name": "Cloned set"}
+        f"/v1/projects/{tenant.project_id}/datasets/{dataset['id']}/clone",
+        json={"name": "Cloned set"},
     )
     assert cloned.status_code == 201, cloned.text
     items = (await tenant.client.get(f"/v1/datasets/{cloned.json()['id']}/items")).json()["items"]
